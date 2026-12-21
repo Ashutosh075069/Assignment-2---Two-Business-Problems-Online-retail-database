@@ -93,22 +93,6 @@ The after column is zero for every problem check, and every reconciliation says 
 The screenshots are images of the terminal output from running the scripts with mongosh against MongoDB 9.0.9. They are not live screen grabs. The plain text of every run is in `output/`.
 
 | Step | Screenshot |
-| --- | --- |
-| Raw data loaded | ![load](screenshots/01_load_raw.png) |
-| Problems found in raw data | ![audit](screenshots/02_audit_raw.png) |
-| Spellings found | ![spellings](screenshots/02_audit_raw_spellings.png) |
-| Cleaning and final counts | ![clean](screenshots/03_clean_and_load.png) |
-| Before and after counts | ![before after](screenshots/04_before_after.png) |
-| Reconciliation and rejected rows | ![reconciliation](screenshots/04_reconciliation_rejected.png) |
-| Validator blocks bad orders | ![validator](screenshots/04_validator_test.png) |
-| Problem 1: return rate by category | ![p1a](screenshots/05a_category_return_rate.png) |
-| Problem 1: reasons, with and without bulk lines | ![p1b](screenshots/05b_reasons_and_bulk.png) |
-| Problem 1: monthly range and checks | ![p1c](screenshots/05c_monthly_and_checks.png) |
-| Problem 2: population, discount band, channel | ![p2a](screenshots/06a_population_band_channel.png) |
-| Problem 2: channel and band, standardised, returns | ![p2b](screenshots/06b_cross_standardised_return.png) |
-| Problem 2: checks | ![p2c](screenshots/06c_checks.png) |
-| Collections and one order | ![collections](screenshots/07a_collections_and_order.png) |
-| One return and the indexes | ![indexes](screenshots/07b_return_and_indexes.png) |
 
 ## Notes
 
