@@ -92,7 +92,17 @@ The after column is zero for every problem check, and every reconciliation says 
 
 The screenshots are images of the terminal output from running the scripts with mongosh against MongoDB 9.0.9. They are not live screen grabs. The plain text of every run is in `output/`.
 
-| Step | Screenshot |
+## Dashboard
+
+![UrbanNest dashboard, part 1](dashboard/urbannest1.png)
+
+![UrbanNest dashboard, part 2](dashboard/urbannest2.png)
+
+![UrbanNest dashboard, part 3](dashboard/urbannest3.png)
+
+![UrbanNest dashboard, part 4](dashboard/urbannest4.png)
+
+The dashboard covers both business problems: which product categories get returned most, and whether a deep first-order discount brings repeat buyers. It also shows the data quality checks. The data is synthetic.
 
 ## Notes
 
