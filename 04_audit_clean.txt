@@ -1,0 +1,189 @@
+BEFORE / AFTER (same checks on raw and clean collections)
+collection | check                                                                | before | after 
+-----------+----------------------------------------------------------------------+--------+-------
+customers  | documents                                                            | 4520   | 4500  
+customers  | duplicate people (same email)                                        | 20     | 0     
+customers  | city spelled in a non-standard way                                   | 130    | 0     
+customers  | city is an empty string                                              | 2      | 0     
+customers  | city is null (allowed, not given)  [allowed]                         | 3      | 5     
+customers  | email is an empty string                                             | 30     | 0     
+customers  | email has capital letters or spaces                                  | 47     | 0     
+customers  | email is null (allowed, partner customers have none)  [allowed]      | 601    | 631   
+customers  | channel not in the standard list                                     | 100    | 0     
+customers  | customer_type not in the standard list                               | 5      | 0     
+customers  | signup_date stored as text                                           | 4520   | 0     
+customers  | signup_date is not a real date                                       | 3      | 0     
+customers  | signup_date after the extract date                                   | 0      | 0     
+customers  | signup_date is null (allowed, unknown)  [allowed]                    | 0      | 3     
+customers  | name has odd spacing or capitals                                     | 15     | 0     
+products   | documents                                                            | 123    | 120   
+products   | duplicate product_id                                                 | 3      | 0     
+products   | category not in the standard list                                    | 14     | 0     
+products   | mrp stored as text                                                   | 6      | 0     
+products   | mrp zero or negative                                                 | 0      | 0     
+products   | cost_price above mrp                                                 | 4      | 0     
+products   | cost_price is null (allowed, unknown)  [allowed]                     | 0      | 4     
+orders     | documents                                                            | 6616   | 6524  
+orders     | duplicate rows (same order_id)                                       | 40     | 0     
+orders     | order_id has spaces or lower case                                    | 12     | 0     
+orders     | customer_id has spaces or lower case                                 | 15     | 0     
+orders     | status not Delivered or Cancelled                                    | 90     | 0     
+orders     | payment_method not in the standard list                              | 110    | 0     
+orders     | order_date stored as text                                            | 6616   | 0     
+orders     | order_date is not a real date                                        | 5      | 0     
+orders     | order_date after the extract date (15 Jul 2026)                      | 6      | 0     
+orders     | Delivered order without a delivered_date                             | 0      | 0     
+orders     | delivered_date earlier than order_date                               | 7      | 0     
+orders     | Cancelled order that has a delivered_date                            | 5      | 0     
+orders     | order with no lines                                                  | 0      | 0     
+orders     | a line qty stored as text                                            | 15     | 0     
+orders     | a line qty zero or negative                                          | 6      | 0     
+orders     | a line unit_price stored as text                                     | 20     | 0     
+orders     | a line unit_price zero or negative                                   | 0      | 0     
+orders     | a line unit_price above its list_price                               | 5      | 0     
+orders     | a line list_price differs from the product mrp                       | 0      | 0     
+orders     | order_total differs from lines plus shipping                         | 25     | 0     
+orders     | shipping_fee negative                                                | 0      | 0     
+orders     | currency is not INR                                                  | 0      | 0     
+orders     | coupon_code not in the known list                                    | 0      | 0     
+orders     | customer_id points to no customer                                    | 10     | 0     
+orders     | a line product_id points to no product                               | 8      | 0     
+returns    | documents                                                            | 1513   | 1470  
+returns    | duplicate rows (same return_id)                                      | 10     | 0     
+returns    | order_id has spaces or lower case                                    | 8      | 0     
+returns    | reason not in the standard list                                      | 70     | 0     
+returns    | refund_amount stored as text                                         | 10     | 0     
+returns    | return_qty zero or negative                                          | 0      | 0     
+returns    | currency is not INR                                                  | 0      | 0     
+returns    | order_id points to no order                                          | 9      | 0     
+returns    | return on an order that was not Delivered                            | 4      | 0     
+returns    | product_id is not a line of that order                               | 6      | 0     
+returns    | return_qty above the quantity ordered                                | 8      | 0     
+returns    | return_date earlier than delivered_date                              | 6      | 0     
+returns    | return made more than 15 days after delivery                         | 0      | 0     
+returns    | refund_amount above unit_price x return_qty                          | 7      | 0     
+
+Problems left in clean data (rows marked [allowed] are valid missing values and are not problems):
+none
+
+RECONCILIATION: raw documents - duplicates removed - rejected = clean documents
+collection | raw   | duplicates | rejected | expected | clean | result  
+-----------+-------+------------+----------+----------+-------+---------
+customers  | 4520  | 20         | 0        | 4500     | 4500  | OK      
+products   | 123   | 3          | 0        | 120      | 120   | OK      
+orders     | 6616  | 40         | 52       | 6524     | 6524  | OK      
+returns    | 1513  | 10         | 33       | 1470     | 1470  | OK      
+
+Why orders were rejected (orders_rejected, one order can have more than one reason):
+[
+  {
+    _id: 'cancelled_with_delivered_date',
+    n: 5
+  },
+  {
+    _id: 'delivered_before_order',
+    n: 7
+  },
+  {
+    _id: 'invalid_order_date',
+    n: 5
+  },
+  {
+    _id: 'order_date_after_extract',
+    n: 6
+  },
+  {
+    _id: 'qty_not_positive',
+    n: 6
+  },
+  {
+    _id: 'unit_price_above_list',
+    n: 5
+  },
+  {
+    _id: 'unknown_customer',
+    n: 10
+  },
+  {
+    _id: 'unknown_product',
+    n: 8
+  }
+]
+
+Why returns were rejected (returns_rejected):
+[
+  {
+    _id: 'order_not_delivered',
+    n: 4
+  },
+  {
+    _id: 'product_not_in_order',
+    n: 6
+  },
+  {
+    _id: 'qty_above_ordered',
+    n: 8
+  },
+  {
+    _id: 'return_before_delivery',
+    n: 6
+  },
+  {
+    _id: 'unknown_order',
+    n: 9
+  }
+]
+
+The schema validator blocks bad inserts. Trying an order with qty 0:
+blocked: Document failed validation
+Trying a Delivered order with no delivered_date:
+blocked: Document failed validation
+Trying a second order with an order_id that already exists:
+blocked: E11000 duplicate key error collection: u
+orders count is still 6524
+
+Indexes on orders:
+[
+  {
+    name: '_id_',
+    key: {
+      _id: 1
+    },
+    unique: true
+  },
+  {
+    name: 'order_id_1',
+    key: {
+      order_id: 1
+    },
+    unique: true
+  },
+  {
+    name: 'customer_id_1',
+    key: {
+      customer_id: 1
+    },
+    unique: false
+  },
+  {
+    name: 'order_date_1',
+    key: {
+      order_date: 1
+    },
+    unique: false
+  },
+  {
+    name: 'status_1',
+    key: {
+      status: 1
+    },
+    unique: false
+  },
+  {
+    name: 'lines.product_id_1',
+    key: {
+      'lines.product_id': 1
+    },
+    unique: false
+  }
+]

@@ -1,0 +1,69 @@
+{
+ "planted": {
+  "customers": {
+   "duplicate_people": 20,
+   "orders_under_duplicate_id": 13,
+   "signup_impossible": 3,
+   "city_missing": 5,
+   "email_empty_string": 30,
+   "name_odd_spacing_or_case": 15,
+   "city_variants": 130,
+   "channel_variants": 100,
+   "type_variants": 5,
+   "email_capitals": 47
+  },
+  "products": {
+   "duplicates": 3,
+   "category_variants": 14,
+   "mrp_as_text": 6,
+   "cost_above_mrp": 4
+  },
+  "orders": {
+   "orphan_customer": 10,
+   "qty_zero_or_negative": 6,
+   "order_date_after_extract": 6,
+   "delivered_before_order": 7,
+   "unit_price_above_list": 5,
+   "unknown_product": 8,
+   "cancelled_with_delivered_date": 5,
+   "order_date_impossible": 5,
+   "order_total_mismatch": 25,
+   "qty_as_text": 15,
+   "unit_price_as_text": 20,
+   "order_id_spacing_or_case": 12,
+   "customer_id_spacing_or_case": 15,
+   "duplicate_rows": 40,
+   "status_variants": 90,
+   "payment_variants": 110,
+   "slash_dates_day_above_12": 783
+  },
+  "returns": {
+   "return_for_cancelled_order": 4,
+   "unknown_order": 9,
+   "product_not_in_order": 6,
+   "return_qty_above_ordered": 8,
+   "return_before_delivery": 6,
+   "refund_above_line_value": 7,
+   "refund_as_text": 10,
+   "order_id_spacing": 8,
+   "duplicate_rows": 10,
+   "reason_variants": 70
+  },
+  "generation": {
+   "seed": 2027,
+   "extract_date": "2026-07-15",
+   "last_order_date": "2026-06-23",
+   "business_customers": 12,
+   "ground_truth": {
+    "customers": 4500,
+    "products": 120,
+    "orders": 6576,
+    "returns": 1499,
+    "delivered_orders": 6249,
+    "delivered_units": 14560,
+    "returned_units": 1634
+   },
+   "bulk_lines_qty_15_plus": 67
+  }
+ }
+}

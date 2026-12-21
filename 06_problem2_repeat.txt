@@ -1,0 +1,61 @@
+
+=== P2.1 how the population is built
+step                                                         | n     
+-------------------------------------------------------------+-------
+customers in the clean collection                            | 4500  
+with at least one delivered order                            | 3517  
+signed up on or after 1 Oct 2025 (new customers)             | 2651  
+first delivered order on or before 25 Mar 2026 (cohort)      | 1778  
+customers with an unknown signup_date (cannot be placed, left out of the new customer group): 3
+
+=== P2.2 90 day repeat rate by discount depth of the first order
+first_order_discount | customers | repeaters | repeat_rate_pct | margin_pct | rankable
+---------------------+-----------+-----------+-----------------+------------+---------
+1: under 10%         | 514       | 177       | 34.4            | +/- 4.1    | yes     
+2: 10 to 19%         | 551       | 174       | 31.6            | +/- 3.9    | yes     
+3: 20 to 29%         | 264       | 70        | 26.5            | +/- 5.3    | yes     
+4: 30% or more       | 449       | 106       | 23.6            | +/- 3.9    | yes     
+all cohort customers: 1778, repeaters 527, repeat rate 29.6 percent
+
+=== P2.3 90 day repeat rate by acquisition channel
+channel              | customers | repeaters | repeat_rate_pct | margin_pct | rankable
+---------------------+-----------+-----------+-----------------+------------+---------
+referral             | 207       | 83        | 40.1            | +/- 6.7    | yes     
+organic_search       | 554       | 179       | 32.3            | +/- 3.9    | yes     
+marketplace_partner  | 408       | 121       | 29.7            | +/- 4.4    | yes     
+email                | 179       | 49        | 27.4            | +/- 6.5    | yes     
+paid_social          | 430       | 95        | 22.1            | +/- 3.9    | yes     
+
+=== P2.4a share of each channel's customers in the 30% or more band, and repeat rate in each cell (customers in brackets)
+channel              | share_in_30plus_pct | band1        | band2        | band3        | band4       
+---------------------+---------------------+--------------+--------------+--------------+-------------
+paid_social          | 50                  | 29.4 (68)    | 23.1 (104)   | 15.9 (44)    | 20.6 (214)  
+organic_search       | 19                  | 34.9 (172)   | 32.4 (176)   | 32.7 (101)   | 27.6 (105)  
+referral             | 18                  | 45.5 (55)    | 49.3 (73)    | 26.8 (41)    | 28.9 (38)   
+email                | 23                  | 31.4 (51)    | 33.9 (59)    | 25.0 (28)    | 14.6 (41)   
+marketplace_partner  | 13                  | 33.3 (168)   | 26.6 (139)   | 24.0 (50)    | 31.4 (51)   
+
+=== P2.4b repeat rate by discount band if every band had the cohort's channel mix
+first_order_discount | standardised_repeat_rate_pct | raw_repeat_rate_pct
+---------------------+------------------------------+--------------------
+1: under 10%         | 34.1                         | 34.4               
+2: 10 to 19%         | 30.9                         | 31.6               
+3: 20 to 29%         | 25.2                         | 26.5               
+4: 30% or more       | 25.6                         | 23.6               
+
+=== P2.5 90 day repeat rate by whether the first order had a return
+first_order_had_return | customers | repeaters | repeat_rate_pct | margin_pct
+-----------------------+-----------+-----------+-----------------+-----------
+false                  | 1396      | 437       | 31.3            | +/- 2.4   
+true                   | 382       | 90        | 23.6            | +/- 4.3   
+
+=== CHECKS (pipeline totals against the cleaned collections)
+check                                                          | from_pipeline | independent | result  
+---------------------------------------------------------------+---------------+-------------+---------
+cohort size in P2.1 = loop over orders (no pipeline)           | 1778          | 1778        | OK      
+repeaters: sum over discount bands = loop                      | 527           | 527         | OK      
+customers: sum over discount bands = cohort size               | 1778          | 1778        | OK      
+customers: sum over channels = cohort size                     | 1778          | 1778        | OK      
+customers: sum over the 20 channel x band cells = cohort size  | 1778          | 1778        | OK      
+customers: first order with / without return = cohort size     | 1778          | 1778        | OK      
+repeaters: sum over channels = sum over bands                  | 527           | 527         | OK      

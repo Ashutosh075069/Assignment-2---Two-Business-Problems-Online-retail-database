@@ -1,0 +1,43 @@
+# Secrets. Never push a connection string with a password in it.
+.env
+.env.*
+*.pem
+*.key
+secrets.*
+connection_string.txt
+
+# Local MongoDB data folder (if you run mongod yourself)
+mongo-data/
+mongodb-data/
+data/db/
+*.wt
+*.lock
+mongod.log
+
+# Node
+node_modules/
+npm-debug.log*
+package-lock.json
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+
+# Scratch files
+*.tmp
+*.bak
+~$*
+state.json
+
+# Exported data used only for the Python check
+verify/export/

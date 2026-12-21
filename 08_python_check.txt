@@ -1,0 +1,24 @@
+PROBLEM 1  return rate by category (Python)
+category                   delivered  returned  rate % x overall
+Women's Apparel                 2634       608    23.1      2.09
+Footwear                        1766       332    18.8      1.70
+Men's Apparel                   1677       216    12.9      1.17
+Electronics Accessories         2562       192     7.5      0.68
+Kitchen and Dining              2829       136     4.8      0.44
+Home Decor                      3030       118     3.9      0.35
+overall: 1602 of 14498 = 11.0 %   sales INR 23007014
+
+PROBLEM 2  90 day repeat rate (Python)
+by first order discount
+  1: under 10%             514   177    34.4 %
+  2: 10 to 19%             551   174    31.6 %
+  3: 20 to 29%             264    70    26.5 %
+  4: 30% or more           449   106    23.6 %
+  total customers 1778, repeaters 527
+by channel
+  email                    179    49    27.4 %
+  marketplace_partner      408   121    29.7 %
+  organic_search           554   179    32.3 %
+  paid_social              430    95    22.1 %
+  referral                 207    83    40.1 %
+  total customers 1778, repeaters 527

@@ -1,0 +1,280 @@
+DATA QUALITY AUDIT OF RAW DATA
+coll       | check                                                              | n    
+-----------+--------------------------------------------------------------------+------
+customers  | documents                                                          | 4520 
+customers  | duplicate people (same email)                                      | 20   
+customers  | city spelled in a non-standard way                                 | 130  
+customers  | city is an empty string                                            | 2    
+customers  | city is null (allowed, not given)  [allowed]                       | 3    
+customers  | email is an empty string                                           | 30   
+customers  | email has capital letters or spaces                                | 47   
+customers  | email is null (allowed, partner customers have none)  [allowed]    | 601  
+customers  | channel not in the standard list                                   | 100  
+customers  | customer_type not in the standard list                             | 5    
+customers  | signup_date stored as text                                         | 4520 
+customers  | signup_date is not a real date                                     | 3    
+customers  | signup_date after the extract date                                 | 0    
+customers  | signup_date is null (allowed, unknown)  [allowed]                  | 0    
+customers  | name has odd spacing or capitals                                   | 15   
+products   | documents                                                          | 123  
+products   | duplicate product_id                                               | 3    
+products   | category not in the standard list                                  | 14   
+products   | mrp stored as text                                                 | 6    
+products   | mrp zero or negative                                               | 0    
+products   | cost_price above mrp                                               | 4    
+products   | cost_price is null (allowed, unknown)  [allowed]                   | 0    
+orders     | documents                                                          | 6616 
+orders     | duplicate rows (same order_id)                                     | 40   
+orders     | order_id has spaces or lower case                                  | 12   
+orders     | customer_id has spaces or lower case                               | 15   
+orders     | status not Delivered or Cancelled                                  | 90   
+orders     | payment_method not in the standard list                            | 110  
+orders     | order_date stored as text                                          | 6616 
+orders     | order_date is not a real date                                      | 5    
+orders     | order_date after the extract date (15 Jul 2026)                    | 6    
+orders     | Delivered order without a delivered_date                           | 0    
+orders     | delivered_date earlier than order_date                             | 7    
+orders     | Cancelled order that has a delivered_date                          | 5    
+orders     | order with no lines                                                | 0    
+orders     | a line qty stored as text                                          | 15   
+orders     | a line qty zero or negative                                        | 6    
+orders     | a line unit_price stored as text                                   | 20   
+orders     | a line unit_price zero or negative                                 | 0    
+orders     | a line unit_price above its list_price                             | 5    
+orders     | a line list_price differs from the product mrp                     | 0    
+orders     | order_total differs from lines plus shipping                       | 25   
+orders     | shipping_fee negative                                              | 0    
+orders     | currency is not INR                                                | 0    
+orders     | coupon_code not in the known list                                  | 0    
+orders     | customer_id points to no customer                                  | 10   
+orders     | a line product_id points to no product                             | 8    
+returns    | documents                                                          | 1513 
+returns    | duplicate rows (same return_id)                                    | 10   
+returns    | order_id has spaces or lower case                                  | 8    
+returns    | reason not in the standard list                                    | 70   
+returns    | refund_amount stored as text                                       | 10   
+returns    | return_qty zero or negative                                        | 0    
+returns    | currency is not INR                                                | 0    
+returns    | order_id points to no order                                        | 9    
+returns    | return on an order that was not Delivered                          | 4    
+returns    | product_id is not a line of that order                             | 6    
+returns    | return_qty above the quantity ordered                              | 8    
+returns    | return_date earlier than delivered_date                            | 6    
+returns    | return made more than 15 days after delivery                       | 0    
+returns    | refund_amount above unit_price x return_qty                        | 7    
+
+Distinct city spellings in customers_raw:
+[
+  {
+    _id: 'Mumbai',
+    n: 878
+  },
+  {
+    _id: 'Delhi',
+    n: 876
+  },
+  {
+    _id: 'Bengaluru',
+    n: 800
+  },
+  {
+    _id: 'Hyderabad',
+    n: 469
+  },
+  {
+    _id: 'Pune',
+    n: 406
+  },
+  {
+    _id: 'Chennai',
+    n: 388
+  },
+  {
+    _id: 'Kolkata',
+    n: 325
+  },
+  {
+    _id: 'Ahmedabad',
+    n: 243
+  },
+  {
+    _id: 'delhi',
+    n: 13
+  },
+  {
+    _id: 'Bombay',
+    n: 12
+  },
+  {
+    _id: 'mumbai',
+    n: 12
+  },
+  {
+    _id: 'Delhi NCR',
+    n: 9
+  },
+  {
+    _id: 'Hyd',
+    n: 9
+  },
+  {
+    _id: 'Calcutta',
+    n: 7
+  },
+  {
+    _id: 'New Delhi',
+    n: 7
+  },
+  {
+    _id: 'bengaluru',
+    n: 7
+  },
+  {
+    _id: 'pune',
+    n: 7
+  },
+  {
+    _id: 'Ahemdabad',
+    n: 6
+  },
+  {
+    _id: 'Bangalore',
+    n: 5
+  },
+  {
+    _id: 'Bengaluru ',
+    n: 5
+  },
+  {
+    _id: 'Madras',
+    n: 5
+  },
+  {
+    _id: 'Pune ',
+    n: 5
+  },
+  {
+    _id: 'ahmedabad',
+    n: 5
+  },
+  {
+    _id: 'Mumbai ',
+    n: 4
+  },
+  {
+    _id: 'chennai',
+    n: 4
+  },
+  {
+    _id: 'hyderabad',
+    n: 4
+  },
+  {
+    _id: null,
+    n: 3
+  },
+  {
+    _id: '',
+    n: 2
+  },
+  {
+    _id: 'BENGALURU',
+    n: 2
+  },
+  {
+    _id: 'kolkata',
+    n: 2
+  }
+]
+
+Distinct status spellings in orders_raw:
+[
+  {
+    _id: 'Delivered',
+    n: 6202
+  },
+  {
+    _id: 'Cancelled',
+    n: 324
+  },
+  {
+    _id: 'DELIVERED',
+    n: 37
+  },
+  {
+    _id: 'Delivered ',
+    n: 28
+  },
+  {
+    _id: 'delivered',
+    n: 21
+  },
+  {
+    _id: 'Canceled',
+    n: 2
+  },
+  {
+    _id: 'CANCELLED',
+    n: 1
+  },
+  {
+    _id: 'Cancelled ',
+    n: 1
+  }
+]
+
+Distinct reason spellings in returns_raw:
+[
+  {
+    _id: 'size_fit',
+    n: 611
+  },
+  {
+    _id: 'changed_mind',
+    n: 289
+  },
+  {
+    _id: 'defective',
+    n: 284
+  },
+  {
+    _id: 'not_as_described',
+    n: 259
+  },
+  {
+    _id: 'size fit',
+    n: 12
+  },
+  {
+    _id: 'wrong size',
+    n: 12
+  },
+  {
+    _id: 'Size/Fit',
+    n: 11
+  },
+  {
+    _id: 'Changed mind',
+    n: 8
+  },
+  {
+    _id: 'Defective',
+    n: 6
+  },
+  {
+    _id: 'Faulty',
+    n: 6
+  },
+  {
+    _id: 'not as per description',
+    n: 6
+  },
+  {
+    _id: 'no longer needed',
+    n: 5
+  },
+  {
+    _id: 'damaged',
+    n: 4
+  }
+]

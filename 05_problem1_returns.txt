@@ -1,0 +1,72 @@
+
+=== P1.1 return rate by category (flag = rate >= 1.25 x overall and >= 500 units)
+category                 | delivered_units | returned_units | return_rate_pct | vs_overall | refund_pct_of_sales | flag
+-------------------------+-----------------+----------------+-----------------+------------+---------------------+-----
+Women's Apparel          | 2634            | 608            | 23.1            | 2.09       | 25.2                | FLAG
+Footwear                 | 1766            | 332            | 18.8            | 1.7        | 18.9                | FLAG
+Men's Apparel            | 1677            | 216            | 12.9            | 1.17       | 12.8                |     
+Electronics Accessories  | 2562            | 192            | 7.5             | 0.68       | 7.4                 |     
+Kitchen and Dining       | 2829            | 136            | 4.8             | 0.44       | 4.7                 |     
+Home Decor               | 3030            | 118            | 3.9             | 0.35       | 4                   |     
+overall return rate = 11.0 percent  (1602 returned of 14498 delivered units)
+flagged categories: Women's Apparel, Footwear
+
+=== P1.2 sub categories inside the flagged categories
+category                 | sub_category         | delivered_units | returned_units | return_rate_pct
+-------------------------+----------------------+-----------------+----------------+----------------
+Women's Apparel          | Dresses              | 1212            | 348            | 28.7           
+Footwear                 | Sneakers             | 822             | 166            | 20.2           
+Women's Apparel          | Tops                 | 1422            | 260            | 18.3           
+Footwear                 | Formal Shoes         | 944             | 166            | 17.6           
+
+=== P1.3 reasons for return, percent of returned units
+category                 | returned_units | size_fit | defective | not_as_described | changed_mind
+-------------------------+----------------+----------+-----------+------------------+-------------
+Women's Apparel          | 608            | 59       | 12        | 16               | 13          
+Footwear                 | 332            | 59       | 9         | 11               | 20          
+Men's Apparel            | 216            | 52       | 11        | 19               | 19          
+Kitchen and Dining       | 136            | 4        | 39        | 26               | 30          
+Electronics Accessories  | 192            | 2        | 57        | 17               | 23          
+Home Decor               | 118            | 2        | 34        | 26               | 38          
+
+=== P1.4a who buys 15 or more of one item in one line?
+[
+  {
+    _id: 'business',
+    lines: 67,
+    units: 2476,
+    customers: 12
+  }
+]
+
+=== P1.4b category rates with and without bulk lines
+category                 | rate_all_pct | rate_without_bulk_pct | vs_overall_all | vs_overall_without_bulk
+-------------------------+--------------+-----------------------+----------------+------------------------
+Women's Apparel          | 23.1         | 23.1                  | 2.09           | 1.73                   
+Footwear                 | 18.8         | 18.8                  | 1.7            | 1.41                   
+Men's Apparel            | 12.9         | 12.9                  | 1.17           | 0.97                   
+Electronics Accessories  | 7.5          | 11.4                  | 0.68           | 0.86                   
+Kitchen and Dining       | 4.8          | 6.3                   | 0.44           | 0.48                   
+Home Decor               | 3.9          | 5.5                   | 0.35           | 0.42                   
+overall rate: 11.0 percent with bulk lines, 13.3 percent without
+
+=== P1.5 monthly return rate, lowest and highest month
+category                 | months | lowest_month_pct | highest_month_pct
+-------------------------+--------+------------------+------------------
+Women's Apparel          | 9      | 16.6             | 33.1             
+Footwear                 | 9      | 15.7             | 21.4             
+Men's Apparel            | 9      | 10.8             | 17               
+Electronics Accessories  | 9      | 3.2              | 12.3             
+Kitchen and Dining       | 9      | 2.8              | 7.3              
+Home Decor               | 9      | 2.3              | 5.8              
+
+=== CHECKS (pipeline totals against the cleaned collections)
+check                                                          | from_pipeline | independent | result  
+---------------------------------------------------------------+---------------+-------------+---------
+delivered orders in window = all delivered orders              | 6205          | 6205        | OK      
+delivered lines kept by the joins = lines before the joins     | 10295         | 10295       | OK      
+sum of category delivered units = loop over orders             | 14498         | 14498       | OK      
+sum of category sales value = order_total - shipping           | 23007014      | 23007014    | OK      
+sum of category sales value = loop over lines                  | 23007014      | 23007014    | OK      
+sum of category returned units = sum of returns.return_qty     | 1602          | 1602        | OK      
+sum of category refund value = sum of returns.refund_amount    | 2767139       | 2767139     | OK      

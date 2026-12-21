@@ -1,0 +1,4 @@
+customers_raw  loaded 4520 documents
+products_raw   loaded 123 documents
+orders_raw     loaded 6616 documents
+returns_raw    loaded 1513 documents

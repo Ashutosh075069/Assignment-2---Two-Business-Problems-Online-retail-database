@@ -1,0 +1,53 @@
+COUNTS
+collection  | raw   | removed_duplicates | rejected | clean
+------------+-------+--------------------+----------+------
+customers   | 4520  | 20                 | 0        | 4500 
+products    | 123   | 3                  | 0        | 120  
+orders      | 6616  | 40                 | 52       | 6524 
+returns     | 1513  | 10                 | 33       | 1470 
+
+CLEANING LOG
+step | collection | issue                                                | found | result        
+-----+------------+------------------------------------------------------+-------+---------------
+1    | products   | category spelling variants                           | 14    | fixed 14      
+2    | products   | mrp stored as text                                   | 6     | fixed 6       
+3    | products   | cost_price above mrp                                 | 4     | nulled 4      
+4    | products   | duplicate product_id                                 | 3     | removed 3     
+5    | customers  | email empty string                                   | 30    | nulled 30     
+6    | customers  | email capitals or spaces                             | 47    | fixed 47      
+7    | customers  | city spelling variants                               | 130   | fixed 130     
+8    | customers  | city empty string                                    | 2     | nulled 2      
+9    | customers  | channel spelling variants                            | 100   | fixed 100     
+10   | customers  | customer_type spelling variants                      | 5     | fixed 5       
+11   | customers  | signup_date is not a real date                       | 3     | nulled 3      
+12   | customers  | name spacing and capitals                            | 15    | fixed 15      
+13   | customers  | duplicate people (same email)                        | 20    | removed 20    
+14   | orders     | order_id spaces or lower case                        | 12    | fixed 12      
+15   | orders     | customer_id spaces or lower case                     | 15    | fixed 15      
+16   | orders     | status spelling variants                             | 90    | fixed 90      
+17   | orders     | payment_method spelling variants                     | 110   | fixed 110     
+18   | orders     | line qty stored as text                              | 15    | fixed 15      
+19   | orders     | line unit_price stored as text                       | 20    | fixed 20      
+20   | orders     | order_date stored as text (3 formats)                | 6616  | converted 6616
+21   | orders     | duplicate rows (same order_id)                       | 40    | removed 40    
+22   | orders     | orders under a duplicate customer id                 | 13    | remapped 13   
+23   | orders     | order_total differs from lines plus shipping         | 25    | recomputed 25 
+24   | orders     | rejected: cancelled_with_delivered_date              | 5     | rejected 5    
+25   | orders     | rejected: delivered_before_order                     | 7     | rejected 7    
+26   | orders     | rejected: invalid_order_date                         | 5     | rejected 5    
+27   | orders     | rejected: order_date_after_extract                   | 6     | rejected 6    
+28   | orders     | rejected: qty_not_positive                           | 6     | rejected 6    
+29   | orders     | rejected: unit_price_above_list                      | 5     | rejected 5    
+30   | orders     | rejected: unknown_customer                           | 10    | rejected 10   
+31   | orders     | rejected: unknown_product                            | 8     | rejected 8    
+32   | returns    | order_id spaces                                      | 8     | fixed 8       
+33   | returns    | reason spelling variants                             | 70    | fixed 70      
+34   | returns    | refund_amount stored as text                         | 10    | fixed 10      
+35   | returns    | return_date stored as text                           | 1513  | converted 1513
+36   | returns    | duplicate rows (same return_id)                      | 10    | removed 10    
+37   | returns    | refund above unit_price x return_qty                 | 7     | recomputed 7  
+38   | returns    | rejected: order_not_delivered                        | 4     | rejected 4    
+39   | returns    | rejected: product_not_in_order                       | 6     | rejected 6    
+40   | returns    | rejected: qty_above_ordered                          | 8     | rejected 8    
+41   | returns    | rejected: return_before_delivery                     | 6     | rejected 6    
+42   | returns    | rejected: unknown_order                              | 9     | rejected 9    
